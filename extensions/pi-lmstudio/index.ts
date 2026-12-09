@@ -171,7 +171,7 @@ function mapModels(
 
     if (m.capabilities?.reasoning !== undefined) {
       for (const option of m.capabilities.reasoning.allowed_options ?? []) {
-        const level = option === "on" ? "max" : option;
+        const level = option === "on" ? "high" : option;
 
         if (
           typeof level === "string" &&
