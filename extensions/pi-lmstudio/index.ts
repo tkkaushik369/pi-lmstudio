@@ -159,14 +159,14 @@ function mapModels(
 ): ProviderModelConfig[] {
   return models.map((m) => {
     const isDecision = m.type === "decision";
-    const thinkingLevelMap: any = {
-      off: null,
-      minimal: null,
-      low: null,
-      medium: null,
-      high: null,
-      xhigh: null,
-      max: null,
+    const thinkingLevelMap: ThinkingLevelMap = {
+      off: "none",
+      minimal: "minimal",
+      low: "low",
+      medium: "medium",
+      high: "high",
+      xhigh: "xhigh",
+      max: "xhigh",
     };
 
     if (m.capabilities?.reasoning !== undefined) {
@@ -177,7 +177,8 @@ function mapModels(
           typeof level === "string" &&
           Object.prototype.hasOwnProperty.call(thinkingLevelMap, level)
         ) {
-          thinkingLevelMap[level as keyof ThinkingLevelMap] = level;
+          thinkingLevelMap[level as keyof ThinkingLevelMap] =
+            level as ThinkingLevelMap[keyof ThinkingLevelMap];
         }
       }
     }
